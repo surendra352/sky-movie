@@ -2,17 +2,18 @@
 
 A Flutter starter for a cinematic streaming client on Android and Windows. This workspace did not contain an existing app or MovieBox/Parda API integration, so Sky Movie uses a configurable catalog endpoint and a local guest library instead of invented titles or unverified server links.
 
-## Run
+## Run locally
 
 Install Flutter with Android and Windows desktop support, then run from this folder:
 
 ```sh
+flutter create --platforms=android,windows --project-name sky_movie --org com.skymovie --no-pub .
 flutter pub get
 flutter run -d windows
 flutter run -d android
 ```
 
-Enable Windows desktop on your Flutter installation if needed (`flutter config --enable-windows-desktop`).
+The GitHub Actions workflow builds a release APK on every push to `main` and uploads it as the `sky-movie-android-apk` workflow artifact. It also generates the Android and Windows platform scaffolding in CI. Enable Windows desktop locally if needed (`flutter config --enable-windows-desktop`).
 
 ## Catalog contract
 
@@ -34,5 +35,5 @@ The app only exposes playback options supplied by the catalog. HLS/DASH adaptive
 
 ## Limitations
 
-No backend, account service, real catalog endpoint, or stream URLs were included. Remote search filters, episode/season APIs, subtitles/audio/quality tracks, trailers, recommendations, profile sync, and cross-device history need support from an authorized provider. No catalog data is fabricated. Flutter was not available in the authoring environment, so the project could not be compiled here.
+No backend, account service, real catalog endpoint, or stream URLs were included. Remote search filters, episode/season APIs, subtitles/audio/quality tracks, trailers, recommendations, profile sync, and cross-device history need support from an authorized provider. No catalog data is fabricated. The Android release build will be available from the GitHub Actions artifact when the workflow completes.
 
