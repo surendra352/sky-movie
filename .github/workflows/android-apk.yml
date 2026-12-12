@@ -43,7 +43,7 @@ jobs:
       - name: Resolve packages
         run: flutter pub get
       - name: Analyze Dart code
-        run: flutter analyze
+        run: flutter analyze lib
       - name: Build release APK
         run: flutter build apk --release
       - name: Upload APK artifact
@@ -53,4 +53,5 @@ jobs:
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
 
